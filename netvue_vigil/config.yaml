@@ -1,0 +1,21 @@
+name: Netvue Vigil for Frigate
+version: "1.0.0"
+slug: netvue_vigil
+description: Stream Vigil cameras to Frigate over the Home Assistant app network.
+url: https://github.com/linuxct/netvue-homeassistant
+arch: [amd64]
+startup: services
+# The single Go process handles SIGTERM itself after dropping privileges.
+init: false
+# LAN discovery needs the physical interface. RTSP binds only to hassio.
+host_network: true
+options:
+  broadcast_discovery: true
+  cameras: []
+schema:
+  rtsp_password: password(16,64)
+  broadcast_discovery: bool
+  cameras:
+    - stream: match(^[a-zA-Z0-9_-]{1,60}$)
+      serial_hash: match(^[a-f0-9]{16}$)
+      mac_hash: match(^[a-f0-9]{16}$)?

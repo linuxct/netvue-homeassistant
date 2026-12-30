@@ -1,0 +1,30 @@
+configuration:
+  rtsp_password:
+    name: RTSP password
+    description: >-
+      Use a new password for Frigate, not your Netvue or Home Assistant login.
+      Enter 16–64 letters, digits or . _ ~ - characters. The RTSP username is netvue.
+  broadcast_discovery:
+    name: Discover cameras on the LAN
+    description: >-
+      Keep this on to find cameras after DHCP changes. Turning it off limits discovery
+      to cameras with a MAC hash and an entry in the host's network cache.
+  cameras:
+    name: Cameras
+    description: >-
+      With this list empty, start the app and check the log for camera IDs. No video
+      is opened until you add cameras, save and restart.
+    fields:
+      stream:
+        name: Stream name
+        description: >-
+          For example, vigil_1 creates /vigil_1 for recording and /vigil_1_sd for
+          detection on homeassistant:8560. Choose a unique name without the _sd suffix.
+      serial_hash:
+        name: Camera ID
+        description: Copy the 16 characters after serial_hash in the Camera found log entry.
+      mac_hash:
+        name: MAC hash
+        description: >-
+          Optional with LAN discovery. Use the first 16 hex digits of the SHA-256
+          hash of the lowercase, colon-separated MAC address, without a newline.

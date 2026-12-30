@@ -1,0 +1,49 @@
+# In Netvue Vigil for Frigate, name the cameras vigil_1 and vigil_2. Wait for
+# "Stream live" for both HD and SD. These addresses work inside HAOS, not on the LAN.
+# Merge the entries under go2rtc.streams and cameras; the camera entries enable
+# recording. Replace all four {FRIGATE_VIGIL_PASSWORD} references locally with
+# the RTSP password unless set in the Frigate container environment.
+go2rtc:
+  streams:
+    vigil_1: "rtsp://netvue:{FRIGATE_VIGIL_PASSWORD}@homeassistant:8560/vigil_1"
+    vigil_1_sd: "rtsp://netvue:{FRIGATE_VIGIL_PASSWORD}@homeassistant:8560/vigil_1_sd"
+    vigil_2: "rtsp://netvue:{FRIGATE_VIGIL_PASSWORD}@homeassistant:8560/vigil_2"
+    vigil_2_sd: "rtsp://netvue:{FRIGATE_VIGIL_PASSWORD}@homeassistant:8560/vigil_2_sd"
+
+cameras:
+  vigil_1:
+    ffmpeg:
+      inputs:
+        - path: rtsp://127.0.0.1:8554/vigil_1
+          input_args: preset-rtsp-restream
+          roles: [record]
+        - path: rtsp://127.0.0.1:8554/vigil_1_sd
+          input_args: preset-rtsp-restream
+          roles: [detect]
+      output_args:
+        record: preset-record-generic-audio-copy
+    detect:
+      enabled: true
+      width: 640
+      height: 360
+      fps: 5
+    record:
+      enabled: true
+  vigil_2:
+    ffmpeg:
+      inputs:
+        - path: rtsp://127.0.0.1:8554/vigil_2
+          input_args: preset-rtsp-restream
+          roles: [record]
+        - path: rtsp://127.0.0.1:8554/vigil_2_sd
+          input_args: preset-rtsp-restream
+          roles: [detect]
+      output_args:
+        record: preset-record-generic-audio-copy
+    detect:
+      enabled: true
+      width: 640
+      height: 360
+      fps: 5
+    record:
+      enabled: true
